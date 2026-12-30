@@ -26,18 +26,23 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Create Android project
+      - name: Prepare Android Project
         run: |
           mkdir -p app/src/main/assets/www
           mkdir -p app/src/main/java/com/class8/app
 
-          if [ -f www/index.html ]; then
-            cp -r www/. app/src/main/assets/www/
-          elif [ -f index.html ]; then
+          if [ -f index.html ]; then
             cp index.html app/src/main/assets/www/
+          elif [ -f www/index.html ]; then
+            cp -r www/. app/src/main/assets/www/
           else
-            echo "ERROR: index.html not found"
+            echo "index.html not found"
             exit 1
+          fi
+
+          if [ -d assets ]; then
+            mkdir -p app/src/main/assets/www/assets
+            cp -r assets/. app/src/main/assets/www/assets/
           fi
 
           cat > settings.gradle <<'EOF'
@@ -88,8 +93,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <application
                   android:label="CLASS 8"
-                  android:theme="@android:style/Theme.Material.Light.NoActionBar"
-                  android:usesCleartextTraffic="true">
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
                   <activity
                       android:name=".MainActivity"
                       android:exported="true">
@@ -122,11 +126,6 @@ jobs:
 
                   setContentView(webView);
                   webView.loadUrl("file:///android_asset/www/index.html");
-              }
-
-              @Override
-              public void onBackPressed() {
-                  super.onBackPressed();
               }
           }
           EOF
