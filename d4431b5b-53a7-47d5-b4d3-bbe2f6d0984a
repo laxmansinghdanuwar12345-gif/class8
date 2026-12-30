@@ -1,0 +1,24 @@
+# CLASS 8 Starter Project
+
+## GitHub मा Upload
+1. यो ZIP extract गर्नुहोस्।
+2. `index.html`, `package.json`, `capacitor.config.json`, `README.md` र `assets` folder upload गर्नुहोस्।
+3. `assets/class8-logo.png` पनि upload भएको जाँच गर्नुहोस्।
+
+## Chromebook मा चलाउन
+Node.js उपलब्ध भए:
+```bash
+npm install
+npm run build
+```
+
+## Android APK
+Capacitor Android build का लागि Android SDK/Android Studio आवश्यक पर्छ। Chromebook मा Linux development environment सक्षम गरेर Android build tools सेटअप गर्नुपर्ने हुन सक्छ।
+
+## महत्त्वपूर्ण सीमाहरू
+- यो UI/learning prototype हो; पूर्ण पाठ्यक्रम, सबै अध्यायका समाधान र past papers अझै थप्न बाँकी छन्।
+- Admission विवरण अहिले browser localStorage मा मात्र राखिन्छ।
+- Owner को स्थायी निःशुल्क पहुँच उत्पादन संस्करणमा सुरक्षित server-side Owner role बाट लागू गर्नुपर्छ।
+- विद्यार्थी सदस्यता ३० दिन, रु. २०० को नियम यहाँ जानकारीका रूपमा छ; server-side expiry/payment verification लागू छैन।
+- eSewa/Khalti वास्तविक integration छैन। आधिकारिक merchant API, backend र server-side transaction verification आवश्यक छ।
+- विद्यार्थी नाबालक हुन सक्ने भएकाले अभिभावकको सहमति र गोपनीयता सुरक्षा आवश्यक छ।

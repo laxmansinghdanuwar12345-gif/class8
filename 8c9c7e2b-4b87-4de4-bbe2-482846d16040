@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b76">
+<title>CLASS 8</title>
+<style>
+:root{--navy:#123b76;--blue:#1769aa;--gold:#ffc928;--bg:#f3f7fc;--ink:#17263c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#123b76,#1675b8);color:white;padding:18px 16px 22px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:62px;height:62px;object-fit:contain;background:white;border-radius:50%;padding:3px}
+h1{font-size:25px;margin:0}header p{margin:5px 0 0;color:#e5f2ff;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}.card{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #163d6812}
+h2{font-size:18px;margin:0 0 12px;color:var(--navy)}label{display:block;font-weight:600;font-size:14px;margin:10px 0 5px}
+input{width:100%;padding:12px;border:1px solid #cbd6e3;border-radius:10px;font-size:16px}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#e8f1fb;color:var(--navy)}button.gold{background:var(--gold);color:#17263c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:15px 10px;border:1px solid #dce7f3;border-radius:13px;background:#f9fbff;text-align:left;color:var(--ink)}
+.tile strong{display:block;color:var(--navy);margin-bottom:5px}.muted{font-size:12px;color:#64748b;line-height:1.5}
+.hidden{display:none!important}.notice{background:#fff7d6;border-left:4px solid #e4ad00;padding:11px;border-radius:8px;font-size:13px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.question{padding:12px;border:1px solid #e1e8f0;border-radius:12px;margin:10px 0}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+a{color:var(--blue)}.pill{font-size:11px;background:#eaf3ff;color:var(--navy);padding:5px 8px;border-radius:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="assets/class8-logo.png" alt="CLASS 8 Logo" onerror="this.style.display='none'"><div><h1>CLASS 8</h1><p>Study • Practice • Test • Succeed</p></div></div></header>
+<main>
+<section id="admission" class="card">
+<h2>विद्यार्थी दर्ता (Admission)</h2>
+<p class="muted">सुरु गर्न आफ्नो नाम र इमेल लेख्नुहोस्। नाबालक विद्यार्थीले अभिभावकको सहयोग लिनुहोस्।</p>
+<label for="fullName">पूरा नाम (Full Name)</label><input id="fullName" autocomplete="name" placeholder="आफ्नो पूरा नाम">
+<label for="email">इमेल (Email)</label><input id="email" type="email" autocomplete="email" placeholder="example@email.com">
+<div style="margin-top:14px"><button id="saveAdmission">अगाडि बढ्नुहोस्</button></div>
+<p id="admissionMsg" class="muted"></p>
+</section>
+
+<section id="home" class="hidden">
+<div class="card"><div class="row"><h2 style="margin:0">नमस्कार, <span id="studentName"></span></h2><span class="pill">CLASS 8</span></div><p class="muted">आफ्नो विषय छानेर पढाइ सुरु गर्नुहोस्।</p></div>
+<div class="card"><h2>विषयहरू (Subjects)</h2><div id="subjects" class="grid"></div></div>
+<div class="card"><h2>अभ्यास र परीक्षा</h2><div class="row"><button onclick="showQuiz()">MCQ Test</button><button class="secondary" onclick="showModels()">Model Questions</button><button class="secondary" onclick="showImportant()">महत्त्वपूर्ण प्रश्न</button></div></div>
+<div class="card"><h2>सदस्यता (Membership)</h2><p>विद्यार्थी सदस्यता: <b>रु. २०० / ३० दिन</b></p><p class="muted">३० दिन पूरा भएपछि सदस्यता समाप्त हुन्छ। नवीकरण नयाँ भुक्तानीपछि मात्र हुनेछ।</p><div class="notice">यो Starter Project मा eSewa/Khalti को वास्तविक भुक्तानी जोडिएको छैन। वास्तविक भुक्तानीका लागि आधिकारिक merchant API र server-side verification चाहिन्छ।</div><button class="gold" onclick="alert('Demo मात्र: eSewa/Khalti payment gateway जोड्न बाँकी छ।')">भुक्तानी / Renew (Demo)</button></div>
+</section>
+
+<section id="content" class="card hidden"><div class="row"><button class="secondary" onclick="backHome()">← Home</button><h2 id="contentTitle" style="margin:0"></h2></div><div id="contentBody"></div></section>
+
+<section id="admin" class="card">
+<h2>Owner / Admin</h2>
+<p class="muted">Owner लाई सधैँ निःशुल्क पहुँच र व्यवस्थापन सुविधा दिन production मा सुरक्षित Admin Login र server-side role चाहिन्छ।</p>
+<div class="notice">सुरक्षाका लागि Owner पासवर्ड वा Admin अधिकार HTML/APK भित्र राखिएको छैन। यो भाग अहिले UI नमुना मात्र हो।</div>
+<button class="secondary" onclick="alert('Admin Dashboard लाई सुरक्षित backend र Owner authentication सँग जोड्न बाँकी छ।')">Admin Dashboard (Demo)</button>
+</section>
+</main>
+<footer>CLASS 8 • Learning made easier</footer>
+<script>
+const subjects=[
+["नेपाली","Nepali"],["अंग्रेजी","English"],["गणित","Mathematics"],["विज्ञान तथा प्रविधि","Science & Technology"],["सामाजिक अध्ययन तथा मानव मूल्य शिक्षा","Social Studies"],["स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला","Health & Arts"]
+];
+const sampleChapters={
+"नेपाली":["पाठ १ — नमुना अध्याय","पाठ २ — नमुना अध्याय"],
+"अंग्रेजी":["Unit 1 — Sample chapter","Unit 2 — Sample chapter"],
+"गणित":["अध्याय १ — नमुना अभ्यास","अध्याय २ — नमुना अभ्यास"],
+"विज्ञान तथा प्रविधि":["अध्याय १ — नमुना अध्याय","अध्याय २ — नमुना अध्याय"],
+"सामाजिक अध्ययन तथा मानव मूल्य शिक्षा":["अध्याय १ — नमुना अध्याय","अध्याय २ — नमुना अध्याय"],
+"स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला":["अध्याय १ — नमुना अध्याय","अध्याय २ — नमुना अध्याय"]
+};
+const $=id=>document.getElementById(id);
+$("saveAdmission").onclick=()=>{
+ const n=$("fullName").value.trim(), e=$("email").value.trim();
+ if(!n||!e||!$("email").checkValidity()){ $("admissionMsg").textContent="कृपया सही नाम र इमेल भर्नुहोस्।";return; }
+ localStorage.setItem("class8_student",JSON.stringify({name:n,email:e}));
+ $("studentName").textContent=n;$("admission").classList.add("hidden");$("home").classList.remove("hidden");
+};
+const saved=localStorage.getItem("class8_student");
+if(saved){try{const u=JSON.parse(saved);$("studentName").textContent=u.name;$("admission").classList.add("hidden");$("home").classList.remove("hidden")}catch(e){}}
+$("subjects").innerHTML=subjects.map(s=>`<button class="tile" onclick="openSubject('${s[0]}')"><strong>${s[0]}</strong><span class="muted">${s[1]}</span></button>`).join("");
+function openSubject(name){$("home").classList.add("hidden");$("content").classList.remove("hidden");$("contentTitle").textContent=name;$("contentBody").innerHTML="<p><b>अध्यायहरू</b></p>"+(sampleChapters[name]||[]).map(c=>`<div class="question">${c}<p class="muted">यहाँ पाठ, समाधान र अभ्यास प्रश्न थपिनेछ।</p></div>`).join("")+"<p class='notice'>यी शीर्षकहरू नमुना मात्र हुन्। आधिकारिक पाठ्यक्रमअनुसार प्रमाणित सामग्री थप्न बाँकी छ।</p>";}
+function backHome(){$("content").classList.add("hidden");$("home").classList.remove("hidden")}
+function showQuiz(){$("home").classList.add("hidden");$("content").classList.remove("hidden");$("contentTitle").textContent="MCQ Test";$("contentBody").innerHTML=`<div class="question"><b>१. नेपालको राजधानी कुन हो?</b><p><label><input type="radio" name="q1" value="0"> पोखरा</label><label><input type="radio" name="q1" value="1"> काठमाडौं</label><label><input type="radio" name="q1" value="0"> जनकपुर</label></p></div><button onclick="gradeQuiz()">नतिजा हेर्नुहोस्</button><p id="score"></p><p class="muted">यो एउटा नमुना प्रश्न मात्र हो।</p>`}
+function gradeQuiz(){const v=document.querySelector('input[name="q1"]:checked');$("score").textContent=v?(v.value==="1"?"सही उत्तर! Score: 1/1":"फेरि प्रयास गर्नुहोस्। Score: 0/1"):"पहिले उत्तर छान्नुहोस्।"}
+function showModels(){showSimple("Model Questions","यहाँ प्रत्येक विषयका Model Questions थपिनेछन्।")}
+function showImportant(){showSimple("महत्त्वपूर्ण प्रश्न","यहाँ अध्यायगत महत्त्वपूर्ण प्रश्नहरू थपिनेछन्।")}
+function showSimple(t,b){$("home").classList.add("hidden");$("content").classList.remove("hidden");$("contentTitle").textContent=t;$("contentBody").innerHTML=`<p>${b}</p><p class="muted">नमुना Project मा वास्तविक प्रश्नपत्र र पूर्ण समाधान सामग्री समावेश छैन।</p>`}
+</script>
+</body></html>
